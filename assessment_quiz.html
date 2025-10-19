@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('Skill Assessment') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container quiz-container">
+        <h2 class="section-title">{{ _('10-Question Skill Assessment') }}</h2>
+        <p class="section-subtitle">{{ _('Choose the option that best describes you for each question.') }}</p>
+
+        <form action="{{ url_for('assessment_results') }}" method="POST" class="quiz-form">
+            
+            {% for q in questions %}
+            <div class="question-block">
+                <h4>{{ loop.index }}. {{ q.text }}</h4>
+                <div class="options">
+                    <label class="radio-label">
+                        <input type="radio" name="q{{ loop.index }}" value="{{ q.scores.A }}" required>
+                        {{ _('A - Strongly Disagree (1)') }}
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="q{{ loop.index }}" value="{{ q.scores.B }}" required>
+                        {{ _('B - Disagree (2)') }}
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="q{{ loop.index }}" value="{{ q.scores.C }}" required>
+                        {{ _('C - Neutral (3)') }}
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="q{{ loop.index }}" value="{{ q.scores.D }}" required>
+                        {{ _('D - Agree (4)') }}
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="q{{ loop.index }}" value="{{ q.scores.E }}" required>
+                        {{ _('E - Strongly Agree (5)') }}
+                    </label>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-primary">{{ _('View Results') }}</button>
+        </form>
+    </div>
+</body>
+</html>

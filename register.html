@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('Sign Up') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container login-container">
+        <h1 class="page-title">{{ _('Create Account') }}</h1>
+        <p class="subtitle">{{ _('Sign up to start your career journey.') }}</p>
+        
+        <!-- Flash Messages Block to show success/error -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flashes">
+              {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        
+        <form action="{{ url_for('register') }}" method="POST" class="login-form">
+            
+            <div class="form-group">
+                <label for="name">{{ _('Full Name') }}</label>
+                <input type="text" id="name" name="name" placeholder="{{ _('Enter your full name') }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">{{ _('Email Address') }}</label>
+                <input type="email" id="email" name="email" placeholder="{{ _('Enter your email') }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="role">{{ _('Your Role/Interest') }}</label>
+                <select id="role" name="role" required>
+                    <option value="Student">{{ _('Student') }}</option>
+                    <option value="Professional">{{ _('Working Professional') }}</option>
+                    <option value="Explorer">{{ _('Career Explorer') }}</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">{{ _('Choose Password') }}</label>
+                <input type="password" id="password" name="password" placeholder="{{ _('Enter your password') }}" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">{{ _('Sign Up') }}</button>
+        </form>
+        
+        <p class="meta-link">{{ _('Already have an account?') }} <a href="{{ url_for('login') }}">{{ _('Log In') }}</a></p>
+    </div>
+</body>
+</html>
