@@ -14,7 +14,19 @@ import time
 import json 
 
 # Initialize the app
+import os
+from flask import Flask
+
 app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Smart Kissan Assistant is live!"
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
+
 
 # --- CONFIGURATION ---
 app.config['SECRET_KEY'] = 'your_super_secret_key_here'
@@ -629,4 +641,5 @@ if __name__ == '__main__':
         # NOTE: If you are seeing duplicate entries, delete career_advisor.db before running again.
         populate_fields()
         
+
     app.run(debug=True)
